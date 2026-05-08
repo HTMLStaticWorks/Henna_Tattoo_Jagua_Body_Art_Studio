@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Skin Script | Henna Tattoo & Jagua Body Art Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: url('assets/hero-2.png'); background-size: cover; background-position: center; position: relative; color: #fff; }
+        body::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.7); }
+        .cs-container { position: relative; z-index: 2; width: 100%; max-width: 800px; padding: 2rem; }
+        .countdown { display: flex; justify-content: center; gap: 2rem; margin: 3rem 0; }
+        .time-box { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 2rem; border-radius: 15px; min-width: 120px; }
+        .time-box h2 { font-size: 3rem; color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="cs-container reveal reveal-active">
+        <a href="index.html" class="logo" style="font-size: 3rem;"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+        <h1 style="margin-top: 2rem;">Something Beautiful is <span>Developing</span></h1>
+        <p>We are currently updating our gallery with new masterpieces.</p>
+        
+        <div class="countdown">
+            <div class="time-box">
+                <h2 id="days">00</h2>
+                <span>Days</span>
+            </div>
+            <div class="time-box">
+                <h2 id="hours">00</h2>
+                <span>Hours</span>
+            </div>
+            <div class="time-box">
+                <h2 id="minutes">00</h2>
+                <span>Minutes</span>
+            </div>
+            <div class="time-box">
+                <h2 id="seconds">00</h2>
+                <span>Seconds</span>
+            </div>
+        </div>
+
+        <div class="newsletter-form" style="max-width: 500px; margin: 0 auto;">
+            <input type="email" placeholder="Notify Me">
+            <button class="btn-premium" style="border-radius: 0 5px 5px 0;">Notify</button>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        const targetDate = new Date().getTime() + (15 * 24 * 60 * 60 * 1000); // 15 days from now
+        
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById("days").innerText = d < 10 ? '0' + d : d;
+            document.getElementById("hours").innerText = h < 10 ? '0' + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? '0' + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? '0' + s : s;
+        }, 1000);
+    </script>
+</body>
+</html>

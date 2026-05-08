@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Skin Script | Henna Tattoo & Jagua Body Art Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-toggle theme-toggle"><i class="fas fa-moon"></i></button>
+                <button class="btn-toggle rtl-toggle"><i class="fas fa-language"></i></button>
+                <a href="login.html" class="btn-premium">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Studio Hero -->
+    <section class="hero" style="background-image: url('assets/studio.png'); height: 60vh;">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Our <span>Sanctuary</span></h1>
+                <p>A place where tradition meets modern luxury.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Founder Story -->
+    <section>
+        <div class="container">
+            <div class="split-layout">
+                <div class="reveal">
+                    <h2>The Visionary</h2>
+                    <p>The Skin Script was founded with a single mission: to elevate the art of temporary body expression. Our founder, a master artist with over 15 years of experience, envisioned a studio that treated henna not just as a ritual, but as high-end fashion.</p>
+                    <p>Every stroke is intentional. Every pattern tells a story. We believe your body is a canvas, and it deserves nothing less than perfection.</p>
+                </div>
+                <div class="perspective-container reveal">
+                    <div class="tilt-card">
+                        <img src="assets/artist.png" alt="Founder" class="rounded-3d">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Journey Timeline -->
+    <section class="bg-section">
+        <div class="container">
+            <h2 class="section-title">The <span>Journey</span></h2>
+            <div class="timeline-container">
+                <div class="timeline-item reveal">
+                    <div class="dot"></div>
+                    <h3>2010 - The Beginning</h3>
+                    <p>Founded as a small boutique studio focusing on traditional bridal art.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="dot"></div>
+                    <h3>2015 - Global Inspiration</h3>
+                    <p>Expanded to include Jagua art, sourcing premium organic materials from the Amazon.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="dot"></div>
+                    <h3>2020 - Studio Evolution</h3>
+                    <p>Opened our flagship luxury studio with state-of-the-art facilities.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="dot"></div>
+                    <h3>Today - Leading the Art</h3>
+                    <p>The premier destination for premium henna and jagua in the region.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Skills Progress (Counters) -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">By The <span>Numbers</span></h2>
+            <div class="grid-4 text-center" style="text-align:center;">
+                <div class="glass-card tilt-card reveal">
+                    <h2 class="counter" data-target="5000">0</h2>
+                    <p>Brides Decorated</p>
+                </div>
+                <div class="glass-card tilt-card reveal">
+                    <h2 class="counter" data-target="15">0</h2>
+                    <p>Years Experience</p>
+                </div>
+                <div class="glass-card tilt-card reveal">
+                    <h2 class="counter" data-target="120">0</h2>
+                    <p>Custom Designs</p>
+                </div>
+                <div class="glass-card tilt-card reveal">
+                    <h2 class="counter" data-target="100">0</h2>
+                    <p>Organic Quality</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Client Experience -->
+    <section class="bg-section">
+        <div class="container">
+            <div class="split-layout">
+                <div class="reveal">
+                    <img src="assets/supply-store.png" alt="Experience" class="rounded-3d">
+                </div>
+                <div class="reveal">
+                    <h2>Unparalleled Experience</h2>
+                    <p>From the moment you step into The Skin Script, you are treated to a sensory journey. Soft music, aromatic oils, and a focused artist dedicated to your vision.</p>
+                    <a href="contact.html" class="btn-premium">Experience it yourself</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+                    <p>Luxury Body Art Studio</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) startCounters();
+        }, { threshold: 0.5 });
+
+        if(counters.length > 0) observer.observe(counters[0]);
+    </script>
+</body>
+</html>

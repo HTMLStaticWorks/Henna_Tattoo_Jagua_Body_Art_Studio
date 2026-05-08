@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Skin Script | Henna Tattoo & Jagua Body Art Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { display: flex; height: 100vh; overflow: hidden; background: var(--bg-section); }
+        .sidebar {
+            width: 280px;
+            background: var(--bg-main);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+        .sidebar-links {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .sidebar-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+        .sidebar-links a:hover, .sidebar-links a.active {
+            color: var(--primary);
+        }
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 3rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .widget {
+            padding: 2rem;
+            background: var(--bg-main);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        .logout-btn {
+            margin-top: auto;
+            color: #ff4d4d;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        @media (max-width: 1024px) {
+            .sidebar { width: 80px; padding: 1.5rem 1rem; }
+            .sidebar .logo, .sidebar-links span, .logout-btn span { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+        <nav class="sidebar-links">
+            <a href="#" class="active"><i class="fas fa-th-large"></i> <span>Overview</span></a>
+            <a href="#"><i class="fas fa-calendar-alt"></i> <span>My Bookings</span></a>
+            <a href="#"><i class="fas fa-heart"></i> <span>Saved Art</span></a>
+            <a href="#"><i class="fas fa-shopping-bag"></i> <span>My Orders</span></a>
+            <a href="#"><i class="fas fa-bell"></i> <span>Notifications</span></a>
+            <a href="#"><i class="fas fa-user-circle"></i> <span>Profile Settings</span></a>
+        </nav>
+        <a href="index.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+    </aside>
+
+    <main class="main-content">
+        <div class="reveal reveal-active">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1>Hello, <span>Sarah</span></h1>
+                <div class="user-pill glass-card" style="padding: 0.5rem 1rem; border-radius: 50px;">
+                    <img src="assets/artist.png" alt="S" style="width: 30px; height:30px; border-radius:50%; vertical-align:middle; margin-right:10px;">
+                    Sarah Jenkins
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="widget tilt-card">
+                    <p>Total Bookings</p>
+                    <h2>12</h2>
+                </div>
+                <div class="widget tilt-card">
+                    <p>Loyalty Points</p>
+                    <h2>850</h2>
+                </div>
+                <div class="widget tilt-card">
+                    <p>Saved Designs</p>
+                    <h2>24</h2>
+                </div>
+                <div class="widget tilt-card">
+                    <p>Next Session</p>
+                    <h3 style="color:var(--primary)">May 15</h3>
+                </div>
+            </div>
+
+            <div class="grid-2" style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
+                <div class="widget reveal reveal-active">
+                    <h3>Recent Bookings</h3>
+                    <div style="margin-top: 1rem;">
+                        <div style="display:flex; justify-content:space-between; padding: 1rem 0; border-bottom: 1px solid var(--glass-border);">
+                            <span>Bridal Henna</span>
+                            <span style="color:var(--primary)">Confirmed</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; padding: 1rem 0; border-bottom: 1px solid var(--glass-border);">
+                            <span>Festival Jagua</span>
+                            <span style="color:var(--text-muted)">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="widget reveal reveal-active">
+                    <h3>Saved Gallery</h3>
+                    <div class="grid-4" style="grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <img src="assets/hero-1.png" style="width:100%; border-radius:10px;">
+                        <img src="assets/hero-2.png" style="width:100%; border-radius:10px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

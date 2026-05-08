@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Skin Script | Henna Tattoo & Jagua Body Art Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { height: 100vh; display: flex; overflow: hidden; }
+        .auth-split { display: flex; width: 100%; }
+        .auth-image { flex: 1; background: url('assets/hero-1.png'); background-size: cover; background-position: center; position: relative; }
+        .auth-image::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+        .auth-form-side { flex: 1; display: flex; align-items: center; justify-content: center; background: var(--bg-main); padding: 2rem; }
+        .auth-card { width: 100%; max-width: 450px; }
+        @media (max-width: 1024px) { .auth-image { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="auth-split">
+        <div class="auth-image">
+            <div style="position: absolute; bottom: 50px; left: 50px; color: #fff;">
+                <h1 style="font-size: 3rem;">The Skin Script <br></h1>
+                <p>Join our exclusive community of art lovers.</p>
+            </div>
+        </div>
+        <div class="auth-form-side">
+            <div class="auth-card reveal reveal-active">
+                <a href="index.html" class="logo" style="display: block; margin-bottom: 2rem;"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+                <h2>Create Account</h2>
+                <p style="margin-bottom: 2rem;">Start your journey with premium body art.</p>
+                
+                <form class="booking-form-mini" style="max-width: 100%;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <input type="text" placeholder="First Name">
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                    <input type="email" placeholder="Email Address">
+                    <input type="password" placeholder="Create Password">
+                    <button class="btn-premium" style="width: 100%;">Create Account</button>
+                </form>
+                
+                <p style="margin-top: 2rem; text-align: center;">Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Login</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

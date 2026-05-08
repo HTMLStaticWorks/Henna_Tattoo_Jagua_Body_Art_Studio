@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Skin Script | Henna Tattoo & Jagua Body Art Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Home 2 Specific Overrides for "More Premium" feel */
+        .hero-2 {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/hero-2.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-2 h1 {
+            font-size: 6rem;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .overlay-text {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: #fff;
+            z-index: 2;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover .overlay-text {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-toggle theme-toggle"><i class="fas fa-sun"></i></button>
+                <button class="btn-toggle rtl-toggle"><i class="fas fa-language"></i></button>
+                <a href="register.html" class="btn-premium">Join Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Fullscreen Cinematic Hero -->
+    <section class="hero-2">
+        <div class="hero-content reveal">
+            <h1 class="floating">Ethereal <span>Ink</span></h1>
+            <p>Luxury Body Art for the Modern Soul</p>
+            <a href="#gallery" class="btn-premium">View Gallery</a>
+        </div>
+    </section>
+
+    <!-- 2. Luxury 3D Gallery Grid (4 Items) -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Visual <span>Poetry</span></h2>
+            <div class="gallery-grid">
+                <div class="gallery-item perspective-container">
+                    <div class="tilt-card">
+                        <img src="assets/bridal-henna.png" alt="Gallery">
+                        <div class="overlay-text"><h3>Bridal Dreams</h3></div>
+                    </div>
+                </div>
+                <div class="gallery-item perspective-container">
+                    <div class="tilt-card">
+                        <img src="assets/festival-henna.png" alt="Gallery">
+                        <div class="overlay-text"><h3>Boho Chic</h3></div>
+                    </div>
+                </div>
+                <div class="gallery-item perspective-container">
+                    <div class="tilt-card">
+                        <img src="assets/hero-1.png" alt="Gallery">
+                        <div class="overlay-text"><h3>Gold Fusion</h3></div>
+                    </div>
+                </div>
+                <div class="gallery-item perspective-container">
+                    <div class="tilt-card">
+                        <img src="assets/hero-2.png" alt="Gallery">
+                        <div class="overlay-text"><h3>Midnight Jagua</h3></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Festival & Wedding Packages (4 Cards) -->
+    <section class="bg-section">
+        <div class="container">
+            <h2 class="section-title">Curated <span>Packages</span></h2>
+            <div class="grid-4">
+                <div class="glass-card tilt-card reveal">
+                    <i class="fas fa-crown fa-3x" style="color: var(--primary)"></i>
+                    <h3>Royal Wedding</h3>
+                    <p>Complete bridal experience.</p>
+                </div>
+                <div class="glass-card tilt-card reveal">
+                    <i class="fas fa-music fa-3x" style="color: var(--primary)"></i>
+                    <h3>Festival Glow</h3>
+                    <p>Perfect for outdoor events.</p>
+                </div>
+                <div class="glass-card tilt-card reveal">
+                    <i class="fas fa-users fa-3x" style="color: var(--primary)"></i>
+                    <h3>Party Bloom</h3>
+                    <p>Private group sessions.</p>
+                </div>
+                <div class="glass-card tilt-card reveal">
+                    <i class="fas fa-gem fa-3x" style="color: var(--primary)"></i>
+                    <h3>VIP Studio</h3>
+                    <p>One-on-one custom design.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Jagua Design Categories -->
+    <section>
+        <div class="container">
+            <div class="split-layout">
+                <div class="reveal">
+                    <img src="assets/jagua-process.png" alt="Jagua" class="rounded-3d">
+                </div>
+                <div class="reveal">
+                    <h2>Modern Jagua Art</h2>
+                    <p>Discover the beauty of organic black ink. Temporary tattoos that look and feel like the real thing.</p>
+                    <div class="category-list">
+                        <div class="cat-item"><h4>Geometric</h4></div>
+                        <div class="cat-item"><h4>Floral Fusion</h4></div>
+                        <div class="cat-item"><h4>Minimalist</h4></div>
+                        <div class="cat-item"><h4>Traditional</h4></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Instagram Style Showcase -->
+    <section class="bg-section">
+        <div class="container">
+            <h2 class="section-title">Follow the <span>Story</span></h2>
+            <div class="grid-4">
+                <div class="insta-card tilt-card"><img src="assets/hero-1.png" alt="Insta" style="width:100%; border-radius:10px;"></div>
+                <div class="insta-card tilt-card"><img src="assets/hero-2.png" alt="Insta" style="width:100%; border-radius:10px;"></div>
+                <div class="insta-card tilt-card"><img src="assets/bridal-henna.png" alt="Insta" style="width:100%; border-radius:10px;"></div>
+                <div class="insta-card tilt-card"><img src="assets/festival-henna.png" alt="Insta" style="width:100%; border-radius:10px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ + Booking CTA -->
+    <section>
+        <div class="container">
+            <div class="faq-container reveal">
+                <h2 class="section-title">Questions?</h2>
+                <div class="faq-item glass-card" style="margin-bottom:1rem;">
+                    <h3>Is it safe for skin?</h3>
+                    <p>Yes, we use 100% organic henna and jagua fruit juice.</p>
+                </div>
+                <div class="faq-item glass-card" style="margin-bottom:1rem;">
+                    <h3>How long does it last?</h3>
+                    <p>Henna lasts 1-2 weeks, Jagua lasts 2-3 weeks.</p>
+                </div>
+            </div>
+            <div class="cta-center text-center" style="margin-top: 4rem; text-align:center;">
+                <a href="contact.html" class="btn-premium">Start Your Transformation</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+                    <p>Defining the standard of luxury body art. Modern designs rooted in ancient traditions.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Bridal Henna</a></li>
+                        <li><a href="#">Jagua Tattoo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Email Address">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
