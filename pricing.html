@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Skin Script | Henna Tattoo & Jagua Body Art Studio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/logo.png">
     <style>
         .pricing-card {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            align-items: center;
+            text-align: center;
             height: 100%;
         }
         .pricing-card h2 {
@@ -21,6 +24,63 @@
         .pricing-card ul {
             margin-bottom: 2rem;
             flex-grow: 1;
+            padding: 0;
+            list-style: none;
+        }
+        .pricing-card .btn-premium {
+            width: fit-content;
+        }
+        
+        /* FAQ Accordion */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            margin-bottom: 1.5rem;
+            padding: 0 !important;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-question {
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .faq-question h4 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--text-main);
+        }
+        .faq-question i {
+            color: var(--primary);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(212, 175, 55, 0.02);
+        }
+        .faq-answer p {
+            padding: 0 2.5rem 1.5rem;
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .faq-item.active {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
         }
     </style>
 </head>
@@ -28,17 +88,38 @@
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+            
             <nav class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="pricing.html">Pricing</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="pricing.html" class="active">Pricing</a>
+                <a href="portfolio.html">Portfolio</a>
                 <a href="contact.html">Contact</a>
+                <div class="mobile-nav-actions">
+                    <button class="btn-toggle theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                    <button class="btn-toggle rtl-toggle" title="Switch Direction"><i class="fas fa-right-left"></i></button>
+                    <a href="login.html" class="btn-premium">Login</a>
+                </div>
             </nav>
+
+            <div class="nav-actions">
+                <button class="btn-toggle theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button class="btn-toggle rtl-toggle" title="Switch Direction"><i class="fas fa-right-left"></i></button>
+                <a href="login.html" class="btn-premium">Login</a>
+                <div class="burger" id="mobile-menu">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </div>
         </div>
     </header>
 
-    <section class="hero" style="background-image: url('assets/supply-store.png'); height: 40vh;">
+    <section class="hero" style="background-image: url('assets/supply-store.png'); height: 60vh;">
         <div class="container text-center">
-            <h1 class="reveal">Investment In <span>Art</span></h1>
+            <h1 class="reveal" style="color: white;">Investment In <span>Art</span></h1>
         </div>
     </section>
 
@@ -95,8 +176,61 @@
         </div>
     </section>
 
-    <!-- 3. Festival Packages -->
+    <!-- 2.1 Tattoo Packages -->
     <section class="bg-section">
+        <div class="container">
+            <h2 class="section-title">Tattoo <span>Collections</span></h2>
+            <div class="grid-4">
+                <div class="glass-card tilt-card pricing-card reveal">
+                    <div>
+                        <h3>Classic</h3>
+                        <h2>$150</h2>
+                        <ul class="premium-list">
+                            <li>Small & Medium</li>
+                            <li>Minimalist Art</li>
+                        </ul>
+                    </div>
+                    <a href="contact.html" class="btn-premium">Book Now</a>
+                </div>
+                <div class="glass-card tilt-card pricing-card reveal">
+                    <div>
+                        <h3>Signature</h3>
+                        <h2>$299</h2>
+                        <ul class="premium-list">
+                            <li>Detailed Forearm</li>
+                            <li>Custom Geometry</li>
+                        </ul>
+                    </div>
+                    <a href="contact.html" class="btn-premium">Book Now</a>
+                </div>
+                <div class="glass-card tilt-card pricing-card reveal">
+                    <div>
+                        <h3>Masterpiece</h3>
+                        <h2>$499</h2>
+                        <ul class="premium-list">
+                            <li>Half Sleeve Art</li>
+                            <li>Complex Shading</li>
+                        </ul>
+                    </div>
+                    <a href="contact.html" class="btn-premium">Book Now</a>
+                </div>
+                <div class="glass-card tilt-card pricing-card reveal">
+                    <div>
+                        <h3>Exotic</h3>
+                        <h2>$799</h2>
+                        <ul class="premium-list">
+                            <li>Full Sleeve / Back</li>
+                            <li>Unlimited Detail</li>
+                        </ul>
+                    </div>
+                    <a href="contact.html" class="btn-premium">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Festival Packages -->
+    <section>
         <div class="container">
             <h2 class="section-title">Festival <span>Glow</span></h2>
             <div class="grid-4">
@@ -121,7 +255,7 @@
     </section>
 
     <!-- 4. Event Booking Plans -->
-    <section>
+    <section class="bg-section">
         <div class="container">
             <h2 class="section-title">Event <span>Booking</span></h2>
             <div class="grid-4">
@@ -146,17 +280,95 @@
     </section>
 
     <!-- 5. FAQ -->
-    <section class="bg-section">
+    <section>
         <div class="container">
             <h2 class="section-title">Common <span>Inquiries</span></h2>
-            <div class="grid-4">
-                <div class="glass-card reveal"><h4>Travel Fees?</h4><p>Included within 20 miles.</p></div>
-                <div class="glass-card reveal"><h4>Deposit?</h4><p>25% required to lock date.</p></div>
-                <div class="glass-card reveal"><h4>Booking Time?</h4><p>At least 4 weeks prior.</p></div>
-                <div class="glass-card reveal"><h4>Aftercare?</h4><p>Instructions provided.</p></div>
+            <div class="faq-container">
+                <div class="faq-item glass-card reveal">
+                    <div class="faq-question">
+                        <h4>Travel Fees?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Included within 20 miles. Locations further away may incur a nominal mileage fee to cover travel time and costs. We strive to keep our services accessible while ensuring our artists can reach you safely.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card reveal">
+                    <div class="faq-question">
+                        <h4>Deposit?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>A 25% non-refundable deposit is required to lock in your date. This deposit is applied toward your final balance and ensures our team is reserved exclusively for your special event.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card reveal">
+                    <div class="faq-question">
+                        <h4>Booking Time?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We recommend booking at least 4-6 weeks prior to your event, especially during peak bridal seasons. This allows us to finalize designs and schedule any necessary trial sessions.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card reveal">
+                    <div class="faq-question">
+                        <h4>Aftercare?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Comprehensive aftercare instructions are provided after each session. Generally, you should avoid water for the first 24 hours and keep the area well-moisturized with natural oils to prolong the stain's longevity.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+                    <p>Defining the standard of luxury body art. Modern designs rooted in ancient traditions.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Bridal Henna</a></li>
+                        <li><a href="#">Jagua Tattoo</a></li>
+                        <li><a href="#">Event Booking</a></li>
+                        <li><a href="#">Art Studio</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for art tips and exclusive offers.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Email Address">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Skin Script Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
     <script src="js/main.js"></script>
 </body>

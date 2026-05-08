@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | The Skin Script | Henna & Jagua Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <style>
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            background: var(--bg-section);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="portfolio.html" class="active">Portfolio</a>
+                <a href="contact.html">Contact</a>
+                <div class="mobile-nav-actions">
+                    <button class="btn-toggle theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                    <button class="btn-toggle rtl-toggle" title="Switch Direction"><i class="fas fa-right-left"></i></button>
+                    <a href="login.html" class="btn-premium">Login</a>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn-toggle theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button class="btn-toggle rtl-toggle" title="Switch Direction"><i class="fas fa-right-left"></i></button>
+                <a href="login.html" class="btn-premium">Login</a>
+                <div class="burger" id="mobile-menu">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="hero" style="background-image: url('assets/hero-2.png'); height: 60vh;">
+        <div class="container text-center">
+            <div class="hero-content reveal">
+                <h1>Visual <span>Masterpieces</span></h1>
+                <p>A curation of our most intricate and celebrated body art designs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Portfolio Gallery with Filters -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Our <span>Gallery</span></h2>
+            
+            <div class="filter-tabs reveal">
+                <button class="filter-btn active">All Art</button>
+                <button class="filter-btn">Bridal Henna</button>
+                <button class="filter-btn">Organic Jagua</button>
+                <button class="filter-btn">Festival Vibes</button>
+                <button class="filter-btn">Minimalist</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- Item 1 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/bridal-henna.png" alt="Bridal">
+                    <div class="portfolio-overlay">
+                        <h3>Royal Mandap</h3>
+                        <p>Bridal Henna | 6 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/hero-1.png" alt="Jagua">
+                    <div class="portfolio-overlay">
+                        <h3>Midnight Fusion</h3>
+                        <p>Organic Jagua | 2 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/festival-henna.png" alt="Festival">
+                    <div class="portfolio-overlay">
+                        <h3>Boho Bloom</h3>
+                        <p>Festival Henna | 45 Mins</p>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/hero-2.png" alt="Bridal">
+                    <div class="portfolio-overlay">
+                        <h3>Floral Script</h3>
+                        <p>Hand Detail | 3 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/jagua-process.png" alt="Jagua">
+                    <div class="portfolio-overlay">
+                        <h3>Sleeve Geometry</h3>
+                        <p>Jagua Sleeve | 4 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 6 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/images/back.png" alt="Tattoo">
+                    <div class="portfolio-overlay">
+                        <h3>Angelic Wings</h3>
+                        <p>Full Back Design | 8 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 7 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/jagua-tattoo-1.png" alt="Jagua">
+                    <div class="portfolio-overlay">
+                        <h3>Geometric Spirit</h3>
+                        <p>Organic Jagua | 3 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 8 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/jagua-tattoo-2.png" alt="Jagua">
+                    <div class="portfolio-overlay">
+                        <h3>Tribal Echo</h3>
+                        <p>Cultural Art | 2.5 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 9 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/jagua-tattoo-3.png" alt="Jagua">
+                    <div class="portfolio-overlay">
+                        <h3>Nature's Ink</h3>
+                        <p>Botanical Design | 1.5 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 10 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/jagua-tattoo-4.png" alt="Jagua">
+                    <div class="portfolio-overlay">
+                        <h3>Cosmic Flow</h3>
+                        <p>Abstract Jagua | 4 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 11 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/images/3d-tattoo-for-men.jpg" alt="Tattoo">
+                    <div class="portfolio-overlay">
+                        <h3>Hyper-Realistic</h3>
+                        <p>3D Masculine Art | 6 Hours</p>
+                    </div>
+                </div>
+                <!-- Item 12 -->
+                <div class="portfolio-item reveal tilt-card">
+                    <img src="assets/images/geometric.png" alt="Tattoo">
+                    <div class="portfolio-overlay">
+                        <h3>Leopard Chest</h3>
+                        <p>Realistic Chest Piece | 7 Hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Client Spotlight (Carousel Style) -->
+    <section class="bg-section">
+        <div class="container">
+            <h2 class="section-title">Client <span>Spotlight</span></h2>
+            <div class="grid-2">
+                <div class="glass-card reveal" style="text-align: center;">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                        <img src="assets/images/women.png" alt="Client" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
+                        <div>
+                            <h4>Sophia Reynolds</h4>
+                            <p style="font-size: 0.9rem; opacity: 0.7;">Bridal Client</p>
+                        </div>
+                    </div>
+                    <p>"The Skin Script turned my vision into a living masterpiece. The detail was beyond anything I've seen. Truly the gold standard of henna."</p>
+                </div>
+                <div class="glass-card reveal" style="text-align: center;">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                        <img src="assets/images/men.png" alt="Client" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
+                        <div>
+                            <h4>Marcus Chen</h4>
+                            <p style="font-size: 0.9rem; opacity: 0.7;">Jagua Art Lover</p>
+                        </div>
+                    </div>
+                    <p>"First time trying Jagua and I'm hooked. It looks like a real tattoo and the artist's steady hand was incredible. 10/10 experience."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Start Your Script CTA -->
+    <section>
+        <div class="container">
+            <div class="glass-card reveal text-center" style="padding: 5rem 2rem; border: 2px solid var(--primary);">
+                <h2 style="font-size: 3rem; margin-bottom: 1rem;">Ready for your <span>Script?</span></h2>
+                <p style="max-width: 600px; margin: 0 auto 2.5rem;">Every body is a canvas, and every pattern tells a story. Let's create yours today.</p>
+                <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="contact.html" class="btn-premium" style="min-width: 180px; text-align: center; padding: 0.8rem 2rem;">Book a Session</a>
+                    <a href="services.html" class="btn-premium btn-secondary" style="min-width: 180px; text-align: center; padding: 0.8rem 2rem;">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+                    <p>Defining the standard of luxury body art. Modern designs rooted in ancient traditions.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Bridal Henna</a></li>
+                        <li><a href="#">Jagua Tattoo</a></li>
+                        <li><a href="#">Event Booking</a></li>
+                        <li><a href="#">Art Studio</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for art tips and exclusive offers.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Email Address">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Skin Script Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

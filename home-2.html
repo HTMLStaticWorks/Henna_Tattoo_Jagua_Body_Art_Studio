@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Skin Script | Henna Tattoo & Jagua Body Art Studio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/logo.png">
     <style>
         /* Home 2 Specific Overrides for "More Premium" feel */
         .hero-2 {
             height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/hero-2.png');
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/hero-2.png');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -18,30 +20,49 @@
             justify-content: center;
             text-align: center;
         }
+
         .hero-2 h1 {
             font-size: 6rem;
             text-transform: uppercase;
             letter-spacing: 10px;
+            margin-bottom: 1rem;
         }
+
+        .hero-2 p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
         }
+
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         .gallery-item {
             position: relative;
             overflow: hidden;
             height: 400px;
         }
+
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.8s ease;
         }
+
         .gallery-item:hover img {
             transform: scale(1.1);
         }
+
         .overlay-text {
             position: absolute;
             bottom: 20px;
@@ -51,29 +72,70 @@
             opacity: 0;
             transition: var(--transition);
         }
+
         .gallery-item:hover .overlay-text {
             opacity: 1;
         }
+
+        .packages .grid-4 {
+            gap: 0;
+            margin-top: 3rem;
+        }
+
+        .packages .glass-card {
+            padding: 0;
+            border-radius: 0;
+            border-left: none;
+            border-right: none;
+        }
+
+        .packages .glass-card:first-child {
+            border-radius: 20px 0 0 20px;
+        }
+
+        .packages .glass-card:last-child {
+            border-radius: 0 20px 20px 0;
+        }
+
+        .packages .card-img {
+            border-radius: 0;
+            height: 450px;
+        }
     </style>
 </head>
-<body data-theme="dark">
+
+<body>
 
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+
             <nav class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="home-2.html">Home 2</a>
+                <a href="home-2.html" class="active">Home 2</a>
                 <a href="about.html">About</a>
                 <a href="services.html">Services</a>
                 <a href="pricing.html">Pricing</a>
-                <a href="blog.html">Blog</a>
+                <a href="portfolio.html">Portfolio</a>
                 <a href="contact.html">Contact</a>
+                <div class="mobile-nav-actions">
+                    <button class="btn-toggle theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                    <button class="btn-toggle rtl-toggle" title="Switch Direction"><i
+                            class="fas fa-right-left"></i></button>
+                    <a href="login.html" class="btn-premium">Login</a>
+                </div>
             </nav>
+
             <div class="nav-actions">
-                <button class="btn-toggle theme-toggle"><i class="fas fa-sun"></i></button>
-                <button class="btn-toggle rtl-toggle"><i class="fas fa-language"></i></button>
-                <a href="register.html" class="btn-premium">Join Now</a>
+                <button class="btn-toggle theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button class="btn-toggle rtl-toggle" title="Switch Direction"><i
+                        class="fas fa-right-left"></i></button>
+                <a href="login.html" class="btn-premium">Login</a>
+                <div class="burger" id="mobile-menu">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
             </div>
         </div>
     </header>
@@ -94,26 +156,34 @@
             <div class="gallery-grid">
                 <div class="gallery-item perspective-container">
                     <div class="tilt-card">
-                        <img src="assets/bridal-henna.png" alt="Gallery">
-                        <div class="overlay-text"><h3>Bridal Dreams</h3></div>
+                        <img src="assets/jagua-tattoo-1.png" alt="Jagua Art">
+                        <div class="overlay-text">
+                            <h3>Geometric Pulse</h3>
+                        </div>
                     </div>
                 </div>
                 <div class="gallery-item perspective-container">
                     <div class="tilt-card">
-                        <img src="assets/festival-henna.png" alt="Gallery">
-                        <div class="overlay-text"><h3>Boho Chic</h3></div>
+                        <img src="assets/jagua-tattoo-2.png" alt="Jagua Art">
+                        <div class="overlay-text">
+                            <h3>Floral Fusion</h3>
+                        </div>
                     </div>
                 </div>
                 <div class="gallery-item perspective-container">
                     <div class="tilt-card">
-                        <img src="assets/hero-1.png" alt="Gallery">
-                        <div class="overlay-text"><h3>Gold Fusion</h3></div>
+                        <img src="assets/jagua-tattoo-3.png" alt="Jagua Art">
+                        <div class="overlay-text">
+                            <h3>Sleeve Script</h3>
+                        </div>
                     </div>
                 </div>
                 <div class="gallery-item perspective-container">
                     <div class="tilt-card">
-                        <img src="assets/hero-2.png" alt="Gallery">
-                        <div class="overlay-text"><h3>Midnight Jagua</h3></div>
+                        <img src="assets/jagua-tattoo-4.png" alt="Jagua Art">
+                        <div class="overlay-text">
+                            <h3>Midnight Minimal</h3>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -121,29 +191,37 @@
     </section>
 
     <!-- 3. Festival & Wedding Packages (4 Cards) -->
-    <section class="bg-section">
+    <section class="bg-section packages">
         <div class="container">
             <h2 class="section-title">Curated <span>Packages</span></h2>
             <div class="grid-4">
                 <div class="glass-card tilt-card reveal">
-                    <i class="fas fa-crown fa-3x" style="color: var(--primary)"></i>
-                    <h3>Royal Wedding</h3>
-                    <p>Complete bridal experience.</p>
+                    <img src="assets/bridal-henna.png" alt="Royal Wedding" class="card-img">
+                    <div style="padding: 1.5rem 2rem 2.5rem;">
+                        <h3>Royal Wedding</h3>
+                        <p>Complete bridal experience.</p>
+                    </div>
                 </div>
                 <div class="glass-card tilt-card reveal">
-                    <i class="fas fa-music fa-3x" style="color: var(--primary)"></i>
-                    <h3>Festival Glow</h3>
-                    <p>Perfect for outdoor events.</p>
+                    <img src="assets/festival-henna.png" alt="Festival Glow" class="card-img">
+                    <div style="padding: 1.5rem 2rem 2.5rem;">
+                        <h3>Festival Glow</h3>
+                        <p>Perfect for outdoor events.</p>
+                    </div>
                 </div>
                 <div class="glass-card tilt-card reveal">
-                    <i class="fas fa-users fa-3x" style="color: var(--primary)"></i>
-                    <h3>Party Bloom</h3>
-                    <p>Private group sessions.</p>
+                    <img src="assets/jagua-tattoo-2.png" alt="Party Bloom" class="card-img">
+                    <div style="padding: 1.5rem 2rem 2.5rem;">
+                        <h3>Party Bloom</h3>
+                        <p>Private group sessions.</p>
+                    </div>
                 </div>
                 <div class="glass-card tilt-card reveal">
-                    <i class="fas fa-gem fa-3x" style="color: var(--primary)"></i>
-                    <h3>VIP Studio</h3>
-                    <p>One-on-one custom design.</p>
+                    <img src="assets/studio.png" alt="VIP Studio" class="card-img">
+                    <div style="padding: 1.5rem 2rem 2.5rem;">
+                        <h3>VIP Studio</h3>
+                        <p>One-on-one custom design.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -158,12 +236,21 @@
                 </div>
                 <div class="reveal">
                     <h2>Modern Jagua Art</h2>
-                    <p>Discover the beauty of organic black ink. Temporary tattoos that look and feel like the real thing.</p>
-                    <div class="category-list">
-                        <div class="cat-item"><h4>Geometric</h4></div>
-                        <div class="cat-item"><h4>Floral Fusion</h4></div>
-                        <div class="cat-item"><h4>Minimalist</h4></div>
-                        <div class="cat-item"><h4>Traditional</h4></div>
+                    <p>Discover the beauty of organic black ink. Temporary tattoos that look and feel like the real
+                        thing.</p>
+                    <div class="grid-4 categories-grid" style="margin-top:2rem;">
+                        <div class="glass-card tilt-card category-card">
+                            <h4>Geometric</h4>
+                        </div>
+                        <div class="glass-card tilt-card category-card">
+                            <h4>Floral Fusion</h4>
+                        </div>
+                        <div class="glass-card tilt-card category-card">
+                            <h4>Minimalist</h4>
+                        </div>
+                        <div class="glass-card tilt-card category-card">
+                            <h4>Traditional</h4>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -175,29 +262,45 @@
         <div class="container">
             <h2 class="section-title">Follow the <span>Story</span></h2>
             <div class="grid-4">
-                <div class="insta-card tilt-card"><img src="assets/hero-1.png" alt="Insta" style="width:100%; border-radius:10px;"></div>
-                <div class="insta-card tilt-card"><img src="assets/hero-2.png" alt="Insta" style="width:100%; border-radius:10px;"></div>
-                <div class="insta-card tilt-card"><img src="assets/bridal-henna.png" alt="Insta" style="width:100%; border-radius:10px;"></div>
-                <div class="insta-card tilt-card"><img src="assets/festival-henna.png" alt="Insta" style="width:100%; border-radius:10px;"></div>
+                <div class="insta-card tilt-card"><img src="assets/hero-1.png" alt="Insta"
+                        style="width:100%; border-radius:10px;"></div>
+                <div class="insta-card tilt-card"><img src="assets/hero-2.png" alt="Insta"
+                        style="width:100%; border-radius:10px;"></div>
+                <div class="insta-card tilt-card"><img src="assets/bridal-henna.png" alt="Insta"
+                        style="width:100%; border-radius:10px;"></div>
+                <div class="insta-card tilt-card"><img src="assets/festival-henna.png" alt="Insta"
+                        style="width:100%; border-radius:10px;"></div>
             </div>
         </div>
     </section>
 
-    <!-- 6. FAQ + Booking CTA -->
+    <!-- 6. Luxury Standards Showcase -->
     <section>
         <div class="container">
-            <div class="faq-container reveal">
-                <h2 class="section-title">Questions?</h2>
-                <div class="faq-item glass-card" style="margin-bottom:1rem;">
-                    <h3>Is it safe for skin?</h3>
-                    <p>Yes, we use 100% organic henna and jagua fruit juice.</p>
+            <h2 class="section-title">Luxury <span>Standards</span></h2>
+            <div class="grid-4">
+                <div class="glass-card tilt-card reveal text-center">
+                    <i class="fas fa-leaf fa-3x" style="color: var(--primary); margin-bottom: 1.5rem;"></i>
+                    <h3>Pure Organic</h3>
+                    <p>We use 100% plant-based henna and jagua, ensuring a safe, skin-friendly art experience.</p>
                 </div>
-                <div class="faq-item glass-card" style="margin-bottom:1rem;">
-                    <h3>How long does it last?</h3>
-                    <p>Henna lasts 1-2 weeks, Jagua lasts 2-3 weeks.</p>
+                <div class="glass-card tilt-card reveal text-center">
+                    <i class="fas fa-hand-sparkles fa-3x" style="color: var(--primary); margin-bottom: 1.5rem;"></i>
+                    <h3>Master Artistry</h3>
+                    <p>Every design is a unique masterpiece, hand-drawn with precision by our elite studio artists.</p>
+                </div>
+                <div class="glass-card tilt-card reveal text-center">
+                    <i class="fas fa-hourglass-half fa-3x" style="color: var(--primary); margin-bottom: 1.5rem;"></i>
+                    <h3>Lasting Elegance</h3>
+                    <p>Experience deep, rich stains that evolve beautifully and last up to 3 weeks on your skin.</p>
+                </div>
+                <div class="glass-card tilt-card reveal text-center">
+                    <i class="fas fa-gem fa-3x" style="color: var(--primary); margin-bottom: 1.5rem;"></i>
+                    <h3>Private Sanctuary</h3>
+                    <p>Enjoy your session in our high-end, serene studio space designed for ultimate relaxation.</p>
                 </div>
             </div>
-            <div class="cta-center text-center" style="margin-top: 4rem; text-align:center;">
+            <div class="cta-center text-center" style="margin-top: 5rem;">
                 <a href="contact.html" class="btn-premium">Start Your Transformation</a>
             </div>
         </div>
@@ -212,8 +315,8 @@
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-facebook"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-tiktok"></i></a>
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
                 <div class="footer-links">
@@ -222,6 +325,7 @@
                         <li><a href="about.html">Our Story</a></li>
                         <li><a href="services.html">Services</a></li>
                         <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
                     </ul>
                 </div>
                 <div class="footer-services">
@@ -229,19 +333,26 @@
                     <ul>
                         <li><a href="#">Bridal Henna</a></li>
                         <li><a href="#">Jagua Tattoo</a></li>
+                        <li><a href="#">Event Booking</a></li>
+                        <li><a href="#">Art Studio</a></li>
                     </ul>
                 </div>
                 <div class="footer-newsletter">
                     <h3>Newsletter</h3>
+                    <p>Subscribe for art tips and exclusive offers.</p>
                     <div class="newsletter-form">
                         <input type="email" placeholder="Email Address">
                         <button><i class="fas fa-paper-plane"></i></button>
                     </div>
                 </div>
             </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Skin Script Studio. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 
     <script src="js/main.js"></script>
 </body>
+
 </html>

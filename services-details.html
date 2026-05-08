@@ -4,26 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Skin Script | Henna Tattoo & Jagua Body Art Studio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/logo.png">
 </head>
 <body>
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+            
             <nav class="nav-links">
                 <a href="index.html">Home</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="about.html">About</a>
                 <a href="services.html">Services</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="portfolio.html">Portfolio</a>
                 <a href="contact.html">Contact</a>
+                <div class="mobile-nav-actions">
+                    <button class="btn-toggle theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                    <button class="btn-toggle rtl-toggle" title="Switch Direction"><i class="fas fa-right-left"></i></button>
+                    <a href="login.html" class="btn-premium">Login</a>
+                </div>
             </nav>
+
+            <div class="nav-actions">
+                <button class="btn-toggle theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button class="btn-toggle rtl-toggle" title="Switch Direction"><i class="fas fa-right-left"></i></button>
+                <a href="login.html" class="btn-premium">Login</a>
+                <div class="burger" id="mobile-menu">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- 1. Service Hero -->
-    <section class="hero" style="background-image: url('assets/bridal-henna.png'); height: 40vh;">
+    <section class="hero" style="background-image: url('assets/hero-1.png'); height: 30vh;">
         <div class="container">
             <div class="hero-content reveal">
-                <h1>Royal <span>Bridal Experience</span></h1>
+                <h1>Service <span>Details</span></h1>
+                <p>Learn more about our premium body art packages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Dynamic Service Details -->
+    <section class="bg-section">
+        <div class="container">
+            <div class="split-layout">
+                <div class="reveal">
+                    <img id="detail-image" src="assets/bridal-henna.png" alt="Service" class="rounded-3d">
+                </div>
+                <div class="reveal">
+                    <h2 id="detail-title">Royal <span>Bridal Art</span></h2>
+                    <p id="detail-desc">Our most prestigious package, featuring intricate patterns from fingertips to elbows and toes to knees.</p>
+                    <div class="service-meta" style="margin: 2rem 0;">
+                        <span class="badge" style="background: var(--primary); color:#fff; padding:0.5rem 1rem; border-radius:20px; font-size:0.8rem; font-weight:600;">PREMIUM ART</span>
+                    </div>
+                    <a href="contact.html" class="btn-premium">Book This Service</a>
+                </div>
             </div>
         </div>
     </section>
@@ -91,37 +133,45 @@
         <div class="container">
             <h2 class="section-title">Package <span>Comparison</span></h2>
             <div class="grid-4">
-                <div class="glass-card tilt-card reveal">
-                    <h3>Silver</h3>
-                    <h2>$299</h2>
-                    <ul class="premium-list">
-                        <li>Hands & Feet (Simple)</li>
-                        <li>Studio Session</li>
-                    </ul>
+                <div class="glass-card tilt-card pricing-card reveal">
+                    <div>
+                        <h3>Silver</h3>
+                        <h2>$299</h2>
+                        <ul class="premium-list">
+                            <li>Hands & Feet (Simple)</li>
+                            <li>Studio Session</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="glass-card tilt-card reveal">
-                    <h3>Gold</h3>
-                    <h2>$499</h2>
-                    <ul class="premium-list">
-                        <li>Hands & Feet (Detailed)</li>
-                        <li>Home Service</li>
-                    </ul>
+                <div class="glass-card tilt-card pricing-card reveal">
+                    <div>
+                        <h3>Gold</h3>
+                        <h2>$499</h2>
+                        <ul class="premium-list">
+                            <li>Hands & Feet (Detailed)</li>
+                            <li>Home Service</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="glass-card tilt-card reveal" style="border: 2px solid var(--primary);">
-                    <h3>Platinum</h3>
-                    <h2>$799</h2>
-                    <ul class="premium-list">
-                        <li>Full Coverage</li>
-                        <li>VIP Treatment</li>
-                    </ul>
+                <div class="glass-card tilt-card pricing-card reveal" style="border: 2px solid var(--primary);">
+                    <div>
+                        <h3>Platinum</h3>
+                        <h2>$799</h2>
+                        <ul class="premium-list">
+                            <li>Full Coverage</li>
+                            <li>VIP Treatment</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="glass-card tilt-card reveal">
-                    <h3>Diamond</h3>
-                    <h2>$1299</h2>
-                    <ul class="premium-list">
-                        <li>Ultimate Coverage</li>
-                        <li>Multiple Artists</li>
-                    </ul>
+                <div class="glass-card tilt-card pricing-card reveal">
+                    <div>
+                        <h3>Diamond</h3>
+                        <h2>$1299</h2>
+                        <ul class="premium-list">
+                            <li>Ultimate Coverage</li>
+                            <li>Multiple Artists</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -140,6 +190,113 @@
         </div>
     </section>
 
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo"><img src="assets/logo.png" alt="The Skin Script Logo"> The Skin Script</a>
+                    <p>Defining the standard of luxury body art. Modern designs rooted in ancient traditions.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Bridal Henna</a></li>
+                        <li><a href="#">Jagua Tattoo</a></li>
+                        <li><a href="#">Event Booking</a></li>
+                        <li><a href="#">Art Studio</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for art tips and exclusive offers.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Email Address">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Skin Script Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
     <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dynamic Content Loader
+            const serviceData = {
+                'royal-bridal': { 
+                    title: 'Royal <span>Bridal Experience</span>', 
+                    image: 'assets/bridal-henna.png',
+                    desc: 'Our most prestigious package, featuring intricate patterns from fingertips to elbows and toes to knees. Designed for the bride who wants the ultimate luxury experience.'
+                },
+                'classic-bridal': { 
+                    title: 'Classic <span>Bridal Art</span>', 
+                    image: 'assets/festival-henna.png',
+                    desc: 'Elegant and timeless designs that focus on the hands and feet with traditional motifs. Perfect for a sophisticated and classic bridal look.'
+                },
+                'modern-bridal': { 
+                    title: 'Modern <span>Bridal Fusion</span>', 
+                    image: 'assets/hero-1.png',
+                    desc: 'A contemporary take on bridal art, mixing geometric shapes with traditional floral elements. Ideal for the modern bride looking for something unique.'
+                },
+                'engagement': { 
+                    title: 'Engagement <span>Henna</span>', 
+                    image: 'assets/artist.png',
+                    desc: 'Delicate and light designs perfect for engagement ceremonies and pre-wedding celebrations. Focused on elegance and subtle beauty.'
+                },
+                'geometric-jagua': { 
+                    title: 'Geometric <span>Jagua Art</span>', 
+                    image: 'assets/images/geometric.png',
+                    desc: 'Sharp, bold patterns using organic Jagua gel for a realistic, temporary tattoo look. Perfect for bold statements and artistic expression.'
+                },
+                'organic-sleeves': { 
+                    title: 'Organic <span>Jagua Sleeves</span>', 
+                    image: 'assets/images/Organic Sleeves.png',
+                    desc: 'Full-arm masterpieces that flow with the body\'s natural curves, lasting up to 3 weeks. A stunning alternative to permanent ink.'
+                },
+                'minimalist-art': { 
+                    title: 'Minimalist <span>Jagua</span>', 
+                    image: 'assets/images/Minimalist Art.png',
+                    desc: 'Subtle and sophisticated symbols for those who appreciate the beauty of simplicity. Tiny art with a deep blue-black stain.'
+                },
+                'custom-designs': { 
+                    title: 'Custom <span>Jagua Creations</span>', 
+                    image: 'assets/images/Custom Designs.png',
+                    desc: 'Bring your vision to life with a bespoke design created specifically for you by our master artists. Your story, told through body art.'
+                }
+            };
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type');
+
+            if (type && serviceData[type]) {
+                const data = serviceData[type];
+                const titleEl = document.getElementById('detail-title');
+                const imageEl = document.getElementById('detail-image');
+                const descEl = document.getElementById('detail-desc');
+
+                if (titleEl) titleEl.innerHTML = data.title;
+                if (imageEl) imageEl.src = data.image;
+                if (descEl) descEl.innerText = data.desc;
+            }
+        });
+    </script>
 </body>
 </html>
