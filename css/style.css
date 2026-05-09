@@ -405,7 +405,7 @@ header.sticky {
 
     header .nav-actions .theme-toggle,
     header .nav-actions .rtl-toggle {
-        display: flex;
+        display: none;
     }
     header .nav-actions .btn-premium {
         display: none;
