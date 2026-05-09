@@ -9,16 +9,19 @@
     <link rel="icon" type="image/png" href="assets/logo.png">
     <style>
         .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
             margin-top: 3rem;
         }
         .portfolio-item {
             position: relative;
+            flex: 0 1 380px;
             border-radius: 20px;
             overflow: hidden;
-            aspect-ratio: 4/5;
+            aspect-ratio: 3/4;
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
         .portfolio-item img {
             width: 100%;
@@ -64,6 +67,18 @@
             background: var(--primary);
             color: #fff;
             border-color: var(--primary);
+        }
+
+        @media (max-width: 1024px) {
+            .portfolio-item {
+                flex: 0 1 45%;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .portfolio-item {
+                flex: 0 1 100%;
+            }
         }
     </style>
 </head>
@@ -117,16 +132,16 @@
             <h2 class="section-title">Our <span>Gallery</span></h2>
             
             <div class="filter-tabs reveal">
-                <button class="filter-btn active">All Art</button>
-                <button class="filter-btn">Bridal Henna</button>
-                <button class="filter-btn">Organic Jagua</button>
-                <button class="filter-btn">Festival Vibes</button>
-                <button class="filter-btn">Minimalist</button>
+                <button class="filter-btn active" data-filter="all">All Art</button>
+                <button class="filter-btn" data-filter="bridal">Bridal Henna</button>
+                <button class="filter-btn" data-filter="jagua">Organic Jagua</button>
+                <button class="filter-btn" data-filter="festival">Festival Vibes</button>
+                <button class="filter-btn" data-filter="minimalist">Minimalist</button>
             </div>
 
             <div class="portfolio-grid">
                 <!-- Item 1 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="bridal">
                     <img src="assets/bridal-henna.png" alt="Bridal">
                     <div class="portfolio-overlay">
                         <h3>Royal Mandap</h3>
@@ -134,7 +149,7 @@
                     </div>
                 </div>
                 <!-- Item 2 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="jagua">
                     <img src="assets/hero-1.png" alt="Jagua">
                     <div class="portfolio-overlay">
                         <h3>Midnight Fusion</h3>
@@ -142,7 +157,7 @@
                     </div>
                 </div>
                 <!-- Item 3 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="festival">
                     <img src="assets/festival-henna.png" alt="Festival">
                     <div class="portfolio-overlay">
                         <h3>Boho Bloom</h3>
@@ -150,7 +165,7 @@
                     </div>
                 </div>
                 <!-- Item 4 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="bridal">
                     <img src="assets/hero-2.png" alt="Bridal">
                     <div class="portfolio-overlay">
                         <h3>Floral Script</h3>
@@ -158,7 +173,7 @@
                     </div>
                 </div>
                 <!-- Item 5 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="jagua">
                     <img src="assets/jagua-process.png" alt="Jagua">
                     <div class="portfolio-overlay">
                         <h3>Sleeve Geometry</h3>
@@ -166,7 +181,7 @@
                     </div>
                 </div>
                 <!-- Item 6 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="minimalist">
                     <img src="assets/images/back.png" alt="Tattoo">
                     <div class="portfolio-overlay">
                         <h3>Angelic Wings</h3>
@@ -174,7 +189,7 @@
                     </div>
                 </div>
                 <!-- Item 7 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="jagua">
                     <img src="assets/jagua-tattoo-1.png" alt="Jagua">
                     <div class="portfolio-overlay">
                         <h3>Geometric Spirit</h3>
@@ -182,7 +197,7 @@
                     </div>
                 </div>
                 <!-- Item 8 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="jagua">
                     <img src="assets/jagua-tattoo-2.png" alt="Jagua">
                     <div class="portfolio-overlay">
                         <h3>Tribal Echo</h3>
@@ -190,7 +205,7 @@
                     </div>
                 </div>
                 <!-- Item 9 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="jagua">
                     <img src="assets/jagua-tattoo-3.png" alt="Jagua">
                     <div class="portfolio-overlay">
                         <h3>Nature's Ink</h3>
@@ -198,7 +213,7 @@
                     </div>
                 </div>
                 <!-- Item 10 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="jagua">
                     <img src="assets/jagua-tattoo-4.png" alt="Jagua">
                     <div class="portfolio-overlay">
                         <h3>Cosmic Flow</h3>
@@ -206,7 +221,7 @@
                     </div>
                 </div>
                 <!-- Item 11 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="minimalist">
                     <img src="assets/images/3d-tattoo-for-men.jpg" alt="Tattoo">
                     <div class="portfolio-overlay">
                         <h3>Hyper-Realistic</h3>
@@ -214,7 +229,7 @@
                     </div>
                 </div>
                 <!-- Item 12 -->
-                <div class="portfolio-item reveal tilt-card">
+                <div class="portfolio-item reveal tilt-card" data-category="minimalist">
                     <img src="assets/images/geometric.png" alt="Tattoo">
                     <div class="portfolio-overlay">
                         <h3>Leopard Chest</h3>
