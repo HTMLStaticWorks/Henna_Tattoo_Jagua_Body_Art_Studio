@@ -230,6 +230,21 @@ header.sticky {
     background: #c5a02c;
 }
 
+header .btn-premium {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+@media (max-width: 480px) {
+    header .btn-premium {
+        height: 35px;
+    }
+}
+
 .btn-secondary {
     background: transparent !important;
     border: 2px solid var(--primary) !important;

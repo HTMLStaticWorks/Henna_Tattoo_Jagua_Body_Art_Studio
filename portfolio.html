@@ -80,6 +80,58 @@
                 flex: 0 1 100%;
             }
         }
+
+        /* Testimonial Carousel Styles */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+        }
+        .carousel-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .prev-btn { left: -3.5rem; }
+        .next-btn { right: -3.5rem; }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            cursor: pointer;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+        .carousel-dot.active {
+            background: var(--primary);
+            opacity: 1;
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .prev-btn { left: 0.5rem; }
+            .next-btn { right: 0.5rem; }
+            .carousel-slides {
+                padding: 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -241,30 +293,57 @@
     </section>
 
     <!-- 3. Client Spotlight (Carousel Style) -->
-    <section class="bg-section">
-        <div class="container">
+    <section class="bg-section" style="overflow: hidden;">
+        <div class="container" style="position: relative; max-width: 800px;">
             <h2 class="section-title">Client <span>Spotlight</span></h2>
-            <div class="grid-2">
-                <div class="glass-card reveal" style="text-align: center;">
-                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
-                        <img src="assets/images/women.png" alt="Client" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
-                        <div>
-                            <h4>Sophia Reynolds</h4>
-                            <p style="font-size: 0.9rem; opacity: 0.7;">Bridal Client</p>
+            
+            <div class="carousel-container" style="position: relative; overflow: hidden; width: 100%;">
+                <!-- Slides Wrapper -->
+                <div class="carousel-slides" style="display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 100%;">
+                    
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide" style="flex: 0 0 100%; width: 100%; box-sizing: border-box; padding: 0 1rem;">
+                        <div class="glass-card reveal reveal-active" style="text-align: center; margin: 0 auto; max-width: 650px; padding: 3rem 2.5rem;">
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                                <img src="assets/images/women.png" alt="Sophia Reynolds" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
+                                <div>
+                                    <h4 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.25rem;">Sophia Reynolds</h4>
+                                    <p style="font-size: 0.9rem; opacity: 0.7;">Bridal Client</p>
+                                </div>
+                            </div>
+                            <p style="font-size: 1.1rem; font-style: italic; line-height: 1.7; color: var(--text-main); font-weight: 300;">"The Skin Script turned my vision into a living masterpiece. The detail was beyond anything I've seen. Truly the gold standard of henna."</p>
                         </div>
                     </div>
-                    <p>"The Skin Script turned my vision into a living masterpiece. The detail was beyond anything I've seen. Truly the gold standard of henna."</p>
-                </div>
-                <div class="glass-card reveal" style="text-align: center;">
-                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
-                        <img src="assets/images/men.png" alt="Client" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
-                        <div>
-                            <h4>Marcus Chen</h4>
-                            <p style="font-size: 0.9rem; opacity: 0.7;">Jagua Art Lover</p>
+                    
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide" style="flex: 0 0 100%; width: 100%; box-sizing: border-box; padding: 0 1rem;">
+                        <div class="glass-card reveal reveal-active" style="text-align: center; margin: 0 auto; max-width: 650px; padding: 3rem 2.5rem;">
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                                <img src="assets/images/men.png" alt="Marcus Chen" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
+                                <div>
+                                    <h4 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.25rem;">Marcus Chen</h4>
+                                    <p style="font-size: 0.9rem; opacity: 0.7;">Jagua Art Lover</p>
+                                </div>
+                            </div>
+                            <p style="font-size: 1.1rem; font-style: italic; line-height: 1.7; color: var(--text-main); font-weight: 300;">"First time trying Jagua and I'm hooked. It looks like a real tattoo and the artist's steady hand was incredible. 10/10 experience."</p>
                         </div>
                     </div>
-                    <p>"First time trying Jagua and I'm hooked. It looks like a real tattoo and the artist's steady hand was incredible. 10/10 experience."</p>
+                    
                 </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <button class="carousel-btn prev-btn" aria-label="Previous Slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn next-btn" aria-label="Next Slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Dots Indicator -->
+            <div class="carousel-dots" style="display: flex; justify-content: center; gap: 0.6rem; margin-top: 2rem;">
+                <span class="carousel-dot active" data-slide="0"></span>
+                <span class="carousel-dot" data-slide="1"></span>
             </div>
         </div>
     </section>
@@ -330,5 +409,59 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script>
+        // Client Spotlight Carousel
+        const slides = document.querySelector('.carousel-slides');
+        const slideItems = document.querySelectorAll('.carousel-slide');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const dots = document.querySelectorAll('.carousel-dot');
+        
+        let currentIndex = 0;
+        const totalSlides = slideItems.length;
+
+        function updateCarousel(index) {
+            // Clamp index
+            if (index < 0) {
+                currentIndex = totalSlides - 1;
+            } else if (index >= totalSlides) {
+                currentIndex = 0;
+            } else {
+                currentIndex = index;
+            }
+
+            // Check if RTL layout is active
+            const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+            const translation = isRTL ? (currentIndex * 100) : -(currentIndex * 100);
+            
+            // Translate slides wrapper
+            slides.style.transform = `translateX(${translation}%)`;
+            
+            // Update active dot indicators
+            dots.forEach((dot, idx) => {
+                if (idx === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Event Listeners
+        prevBtn.addEventListener('click', () => {
+            updateCarousel(currentIndex - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            updateCarousel(currentIndex + 1);
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const targetIndex = parseInt(e.currentTarget.getAttribute('data-slide'));
+                updateCarousel(targetIndex);
+            });
+        });
+    </script>
 </body>
 </html>
